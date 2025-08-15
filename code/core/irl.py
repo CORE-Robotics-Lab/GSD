@@ -29,12 +29,12 @@ class IRL():
         basedir = '/'.join(__file__.split('/')[:-3])
         traj_filename = "%s/imitation_data/STRAT_h5/%s_v%d.h5" % (basedir, args.env_name, args.v_data)
         hf = h5py.File(traj_filename, 'r')
-        expert_states_all = hf.get('expert_states')[:]
-        expert_actions_all = hf.get('expert_actions')[:]
-        expert_masks_all = hf.get('expert_masks')[:]
-        expert_rewards_all = hf.get('expert_rewards')[:]
-        expert_codes_all = hf.get('expert_codes')[:]
-        expert_ids_all = hf.get('expert_ids')[:]
+        self.expert_states_all = expert_states_all = hf.get('expert_states')[:]
+        self.expert_actions_all = expert_actions_all = hf.get('expert_actions')[:]
+        self.expert_masks_all = expert_masks_all = hf.get('expert_masks')[:]
+        self.expert_rewards_all = expert_rewards_all = hf.get('expert_rewards')[:]
+        self.expert_codes_all = expert_codes_all = hf.get('expert_codes')[:]
+        self.expert_ids_all = expert_ids_all = hf.get('expert_ids')[:]
 
         step_num = expert_masks_all.shape[0]
         traj_num = step_num - np.sum(expert_masks_all)   
@@ -52,15 +52,18 @@ class IRL():
         # Make disjoint train, test
         # split per dim of code into blocks
         n_segs = args.c_segs
-        cndim = expert_codes_all.shape[1]
+        # cndim = expert_codes_all.shape[1]
+        cndim = 1
         segs_list = [[] for _ in range(n_segs**cndim)]
 
-        sids = np.zeros_like(expert_codes_all[:, 0], dtype=int)
-        for cidim in range(cndim):
-            cx = expert_codes_all[:, cidim]
-            cx = (cx - cx.min()) / (cx.max() - cx.min() + 1e-8)
-            cx = np.floor(cx * n_segs)
-            sids = sids*n_segs + (cx).astype(int)
+        # sids = np.zeros_like(expert_codes_all[:, 0], dtype=int)
+        # for cidim in range(cndim):
+        #     cx = expert_codes_all[:, cidim]
+        #     cx = (cx - cx.min()) / (cx.max() - cx.min() + 1e-8)
+        #     cx = np.floor(cx * n_segs)
+        #     sids = sids*n_segs + (cx).astype(int)
+
+        sids = np.floor(np.linspace(0, 1, expert_codes_all.shape[0], endpoint=False) * n_segs).astype(int)
 
         for i, sid in enumerate(sids):
             segs_list[sid].append(i)
@@ -69,15 +72,61 @@ class IRL():
             segs_train = segs_list
             segs_teval = segs_list
         elif args.c_data == 1:
+            # interpolation
             segs_train = segs_list[0::2]
             segs_teval = segs_list[1::2]
         elif args.c_data == 2:
+            # extrapolation + interpolation
             segs_train = segs_list[1::2]
             segs_teval = segs_list[0::2]
+        elif args.c_data == 3:
+            assert n_segs == 5
+            # extrapolation purely
+            segs_train = [segs_list[x] for x in [1, 2, 3]]
+            segs_teval = [segs_list[x] for x in [0, 4]]
+        elif args.c_data in [4, 5]:
+            assert n_segs == 15
+            outer = [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14]
+            inner = [6, 7, 8]
+            if args.c_data == 4:
+                # interpolation 2D
+                segs_train = [segs_list[x] for x in outer]
+                segs_teval = [segs_list[x] for x in inner]
+            elif args.c_data == 5:
+                # extrapolation 2D
+                segs_train = [segs_list[x] for x in inner]
+                segs_teval = [segs_list[x] for x in outer]
+        elif args.c_data in [6, 7, 8, 9]:
+            assert n_segs == 25
+            #  0,  1,  2,  3,  4
+            #  5,  6,  7,  8,  9
+            # 10, 11, 12, 13, 14
+            # 15, 16, 17, 18, 19
+            # 20, 21, 22, 23, 24
+            outer = [0, 1, 2, 3, 4, 5, 9, 10, 14, 15, 19, 20, 21, 22, 23, 24]
+            inner = [6, 7, 8, 11, 12, 13, 16, 17, 18]
+            plusouter = [0, 1, 3, 4, 5, 6, 8, 9, 15, 16, 18, 19, 20, 21, 23, 24]
+            plusinner = [2, 7, 10, 11, 12, 13, 14, 17, 22]
+            if args.c_data == 6:
+                # interpolation from outer strip
+                segs_train = [segs_list[x] for x in outer]
+                segs_teval = [segs_list[x] for x in inner]
+            elif args.c_data == 7:
+                # extrapolation from inner block
+                segs_train = [segs_list[x] for x in inner]
+                segs_teval = [segs_list[x] for x in outer]
+            elif args.c_data == 8:
+                # interpolation from plusouter section
+                segs_train = [segs_list[x] for x in plusouter]
+                segs_teval = [segs_list[x] for x in plusinner]
+            elif args.c_data == 9:
+                # extrapolation from plusinner figure
+                segs_train = [segs_list[x] for x in plusinner]
+                segs_teval = [segs_list[x] for x in plusouter]
         else:
             raise NotImplementedError
-        tids_train = np.concatenate(segs_train, axis=0)
-        tids_teval = np.concatenate(segs_teval, axis=0)
+        tids_train = np.concatenate(segs_train, axis=0).astype(int)
+        tids_teval = np.concatenate(segs_teval, axis=0).astype(int)
 
         # split teval into test and val randomly
         np.random.RandomState(42).shuffle(tids_teval)
@@ -205,7 +254,10 @@ class IRL():
         self.optimizer_discrim.zero_grad()
         loss.backward()
         self.optimizer_discrim.step() 
-            
+
+    def finish_update(self):
+        return None
+
     def gp_regularizer(self, sa_real, sa_fake):
         if self.gp_lambda == 0:
             return 0
@@ -238,7 +290,7 @@ class IRL():
         else:
             return ((gradients.norm(2, dim=1) - self.gp_center) ** 2).mean() * self.gp_lambda
 
-    def behavior_cloning(self, policy_net=None, learning_rate=3e-4, bc_step=0):
+    def behavior_cloning(self, policy_net=None, learning_rate=3e-4, weight_decay=0, bc_step=0):
         if bc_step <= 0 or policy_net is None :
             return
 
@@ -248,7 +300,7 @@ class IRL():
         train = data_utils.TensorDataset(self.real_state_tensor.to(device), self.real_action_tensor.to(device), self.real_worker_tensor.unsqueeze(-1).to(device))
 
         train_loader = data_utils.DataLoader(train, batch_size=self.mini_batch_size)
-        optimizer_pi_bc = torch.optim.Adam(policy_net.parameters(), lr=learning_rate) 
+        optimizer_pi_bc = torch.optim.Adam(policy_net.parameters(), lr=learning_rate, weight_decay=weight_decay) 
         
         count = 0
         print("Behavior cloning: %d epochs... " % bc_epochs)
@@ -552,7 +604,7 @@ class InfoGAIL(IRL):
         }
 
     ## Re-define BC function because it needs context variable as input. 
-    def behavior_cloning(self, policy_net=None, learning_rate=3e-4, bc_step=0):
+    def behavior_cloning(self, policy_net=None, learning_rate=3e-4, weight_decay=0, bc_step=0):
         if bc_step <= 0 or policy_net is None :
             return
 
@@ -565,7 +617,7 @@ class InfoGAIL(IRL):
         )
 
         train_loader = data_utils.DataLoader(train, batch_size=self.mini_batch_size)
-        optimizer_pi_bc = torch.optim.Adam(policy_net.parameters(), lr=learning_rate) 
+        optimizer_pi_bc = torch.optim.Adam(policy_net.parameters(), lr=learning_rate, weight_decay=weight_decay) 
         
         count = 0
         print("Behavior cloning: %d epochs... " % bc_epochs)

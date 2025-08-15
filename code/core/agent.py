@@ -1,5 +1,5 @@
 from my_utils import *
-import matplotlib; matplotlib.use('agg')
+# import matplotlib; matplotlib.use('agg')
 from matplotlib import pyplot as plt
 import itertools
 from torch.utils.tensorboard._utils import figure_to_image
@@ -145,7 +145,7 @@ class Agent:
             errors_pertgt = []
             # for code_chunk, vel_chunk in zip(codes_chunks, mvals_chunks):
             for vel_chunk in mvals_chunks:
-                dist_chunk = np.abs(vel_chunk - tgtvel)
+                dist_chunk = np.linalg.norm(vel_chunk - tgtvel, axis=1) if len(vel_chunk.shape) == 2 else np.abs(vel_chunk - tgtvel)
                 didxs_chunk = np.argsort(dist_chunk)
                 # tgtcodes = code_chunk[didxs_chunk[:1]]
                 # tgtcodes = [[-1.1880176, -0.5497462 ]]
@@ -157,7 +157,7 @@ class Agent:
                 testvel_chunk = vel_chunk[didxs_chunk[:1]]
 
                 # print(tgtvel, tgtcodes[0], testvel_chunk)
-                tgtvelerrors = np.abs(testvel_chunk - tgtvel)
+                tgtvelerrors = np.linalg.norm(testvel_chunk - tgtvel, axis=1) if len(vel_chunk.shape) == 2 else np.abs(testvel_chunk - tgtvel)
                 errors_pertgt.append(tgtvelerrors)
             errors_pertgt = np.concatenate(errors_pertgt, axis=0)
 
@@ -165,8 +165,8 @@ class Agent:
             mvalerrors.append(np.mean(errors_pertgt))
 
         return {
-            f'{mkey}/mae/mean': np.mean(mvalerrors),
-            f'{mkey}/mae/std': np.std(mvalerrors),
+            f'{mkey}/mae/mean': float(np.mean(mvalerrors)),
+            f'{mkey}/mae/std': float(np.std(mvalerrors)),
         }
 
     def calc_dataset_metrics(self, du, pi, rolloutsets_all, budget=10):
@@ -226,8 +226,10 @@ class Agent:
             'kl_sa/test': np.mean(kl_sa_test),
         }
 
-    def calc_diversity(self, rolloutsets):
-        if len(rolloutsets) == 1: return 0
+    def calc_trajectory_diversity(self, rolloutsets, mincount=2):
+
+        if len(rolloutsets) < mincount: return -100
+
         mus = []
         for rollouts in rolloutsets:
             vec_r = []
@@ -241,12 +243,30 @@ class Agent:
 
         mus0 = np.expand_dims(mus, axis=0)
         mus1 = np.expand_dims(mus, axis=1)
-        dists = np.sum(np.square(mus0 - mus1), axis=2)
+        dists = np.sum(np.square(mus0 - mus1), axis=2) + 1e-8
 
         K = mus.shape[0]//2
         dists_k = np.partition(dists, K, axis=1)
         dists_k = dists_k[:, K]
         div = np.sum(np.log(dists_k))
+        return div
+
+    def calc_vector_diversity(self, values, ignore_vals=[], mincount=2):
+        filtered_values = [v for v in values if v not in ignore_vals]
+
+        if len(filtered_values) < mincount: return -100
+
+        # mus = np.array(values).reshape(-1, 1)
+        mus = np.array(filtered_values).reshape(-1, 1)
+
+        mus0 = np.expand_dims(mus, axis=0)
+        mus1 = np.expand_dims(mus, axis=1)
+        dists = np.sum(np.square(mus0 - mus1), axis=2) + 1e-8
+
+        K = mus.shape[0]//2
+        dists_k = np.partition(dists, K, axis=1)
+        dists_k = dists_k[:, K]
+        div = np.mean(np.log(dists_k))
         return div
 
     def build_code_scatter_fig(self, codes):
@@ -294,6 +314,107 @@ class Agent:
         plt.tight_layout()
         return figure_to_image(fig)
 
+    # makes scatter figures for fetch
+    def build_skills_scatter_fig(self, codes, mvals, square_env=False):
+        fig = plt.figure(figsize=(10, 5))
+
+        colors = get_code_colors(codes)
+
+        plt.subplot(1, 2, 1)
+        plt.xlim((-3.0, 3.0)); plt.ylim((-3.0, 3.0))
+        # offset = 2*np.pi/((4-1)*4*2)
+        # thetas = np.linspace(offset, np.pi + offset, num=(4-1)*2, endpoint=False)
+        # for tta in thetas:
+        #     plt.plot([-5*np.cos(tta), 5*np.cos(tta)], [-5*np.sin(tta), 5*np.sin(tta)],
+        #              c='black', alpha=0.2)
+        for code, color in zip(codes, colors):
+            if len(code) < 2: code = [code[0], 0]
+            plt.scatter(code[0], code[1], s=10, color=color)
+
+        placevals = mvals
+        successrate = np.mean(placevals[:, 0] > 0)
+
+        # scatterplot
+        xlims = [1.25 - 0.15, 1.25 + 0.15]
+        xsegs = 3
+        ylims = [0.75 - 0.40, 0.75 + 0.40]
+        ysegs = 5
+        pad = 0.05
+        if square_env:
+            xlims = [1.20 - 0.35, 1.20 + 0.35]
+            xsegs = 5
+
+        xmap = np.linspace(*xlims, num=xsegs+1, endpoint=True)
+        ymap = np.linspace(*ylims, num=ysegs+1, endpoint=True)
+
+        plt.subplot(1, 2, 2)
+        # limits, grid
+        plt.xlim(xlims[0]-pad, xlims[1]+pad); plt.ylim(ylims[0]-pad, ylims[1]+pad)
+        for xid in range(xsegs+1): plt.vlines(x=xmap[xid], ymin=ymap[0], ymax=ymap[ysegs], colors='black')
+        for yid in range(ysegs+1): plt.hlines(y=ymap[yid], xmin=xmap[0], xmax=xmap[xsegs], colors='black')
+        # place locations
+        for placeval, color in zip(placevals, colors):
+            plt.scatter(placeval[0], placeval[1], s=10, color=color)
+        # successrate text
+        plt.text(xmap[0]-pad/2, ymap[0]-pad/2, f'success: {successrate:4.2f}')
+
+        plt.tight_layout()
+        return figure_to_image(fig)
+
+    def build_global_disc_fig(self, disc, norm_mean=None, norm_std=None, square_env=False):
+
+        # rewards for demos
+        def norm_and_get_mean_global_disc(states, actions):
+            s_th = states.copy()
+            a_th = actions.copy()
+            if norm_mean is not None:
+                s_th = norm_arr(s_th, norm_mean, norm_std)
+            s_th = torch.Tensor(s_th)
+            a_th = torch.Tensor(a_th)
+            z_th = torch.zeros([s_th.shape[0], 2])
+            dinp = torch.cat([s_th, z_th, a_th], 1)
+            dout = disc.discrim_net(dinp, pure_global=True)
+            return dout.mean().item()
+
+        grew_all = []
+        for states, actions in zip(disc.expert_states_train, disc.expert_actions_train):
+            lastpos = states[-1, 3:5]
+            grew = norm_and_get_mean_global_disc(states, actions)
+            grew_all.append([lastpos, grew])
+        for states, actions in zip(disc.expert_states_test, disc.expert_actions_test):
+            lastpos = states[-1, 3:5]
+            grew = norm_and_get_mean_global_disc(states, actions)
+            grew_all.append([lastpos, grew])
+
+        fig = plt.figure(figsize=(10, 5))
+        # scatterplot
+        xlims = [1.25 - 0.15, 1.25 + 0.15]
+        xsegs = 3
+        ylims = [0.75 - 0.40, 0.75 + 0.40]
+        ysegs = 5
+        pad = 0.05
+        if square_env:
+            xlims = [1.20 - 0.35, 1.20 + 0.35]
+            xsegs = 5
+
+        xmap = np.linspace(*xlims, num=xsegs+1, endpoint=True)
+        ymap = np.linspace(*ylims, num=ysegs+1, endpoint=True)
+
+        plt.subplot(1, 2, 2)
+        # limits, grid
+        plt.xlim(xlims[0]-pad, xlims[1]+pad); plt.ylim(ylims[0]-pad, ylims[1]+pad)
+        for xid in range(xsegs+1): plt.vlines(x=xmap[xid], ymin=ymap[0], ymax=ymap[ysegs], colors='black')
+        for yid in range(ysegs+1): plt.hlines(y=ymap[yid], xmin=xmap[0], xmax=xmap[xsegs], colors='black')
+
+        dposs = np.array([x[0] for x in grew_all])
+        dsize = np.array([x[1] for x in grew_all])
+        psze = 10 + 100*(dsize - dsize.min())/(dsize.max() - dsize.min())
+        plt.scatter(dposs[:, 0], dposs[:, 1], s=psze)
+        plt.text(xmap[0]-pad/2, ymap[0]-pad/2, f'range min: {dsize.min(): 4.2f} max: {dsize.max(): 4.2f}')
+
+        plt.tight_layout()
+        return figure_to_image(fig)
+
     # makes histogram figures of mean state vectors of specified dim
     def build_skills_hist_fig(self, rollouts, dim=0):
         fig = plt.figure(figsize=(10, 5))
@@ -335,167 +456,77 @@ class Agent:
         plt.tight_layout()
         return figure_to_image(fig)
 
-    def build_disc_heat_fig(self, disc, cellhalfwidth=0.2, mazehalfwidth=3.0, norm_fn=None):
+    def build_disc_heat_fig(self, disc, cellhalfwidth=0.2, mazehalfwidth=3.0, heat_max=None, norm_fn=None, dummy_z=False, **disc_args):
         fig = plt.figure(figsize=(5, 4))
-        modparam = 0.5 / cellhalfwidth
 
-        # plot learned reward heatmap
-        # obs_next
-        gpts = itertools.product(*[np.linspace(-mazehalfwidth, mazehalfwidth, 101).tolist() for _ in range(2)])
-        gpts = np.array([list(pt) for pt in gpts])
-        # obs
-        cpts = itertools.product(*[np.linspace(-mazehalfwidth, mazehalfwidth, 101).tolist() for _ in range(2)])
-        cpts = np.array([list(pt) for pt in cpts])
-        cpts = np.around(cpts * modparam) / modparam
-        # acts
-        # acts = np.random.normal(size=cpts.shape)
-        acts = gpts - cpts
-        acts = acts/(np.max(acts)+1e-8)
+        mazepts = np.linspace(-mazehalfwidth, mazehalfwidth, 120, endpoint=False)[1::][::-1]*-1
+        centpts = np.floor((mazepts+cellhalfwidth) / (2*cellhalfwidth)) * 2*cellhalfwidth
+        leftpts = centpts - cellhalfwidth
+        diffscl = (mazepts-centpts)/cellhalfwidth
 
-        def heat_fn(s_np, a_np, s2_np):
-            with torch.no_grad():
-                assert s_np.ndim == 2 and a_np.ndim == 2 and s2_np.ndim == 2
-                s_th = torch.Tensor(norm_fn(s_np))
-                a_th = torch.Tensor(a_np)
-                s2_th = torch.Tensor(norm_fn(s2_np))
-                # r_th = disc.discrim_net.get_reward(s_th, a_th, s2_th)[:, 0]
-                r_th = disc.discrim_net.get_reward(s_th, a_th)[:, 0]
-            return r_th.data.numpy()
-        rews = get_heat_for_xy(cpts, acts, gpts, heat_fn, minimal=False)
-        heats = np.array(rews)
-        heatmap = plt.pcolormesh(
-            trans_arr2grid(gpts[:, 0]),
-            trans_arr2grid(gpts[:, 1]),
-            trans_arr2grid(heats),
-            shading='nearest')
-        plt.colorbar(heatmap)
+        obss = np.array([list(x) for x in itertools.product(*[centpts for _ in range(2)])])
+        nobss = np.array([list(x) for x in itertools.product(*[mazepts for _ in range(2)])])
+        acts = np.array([list(x) for x in itertools.product(*[diffscl for _ in range(2)])])
+        latent = None if not dummy_z else np.array([0, 0])
+        rews = np.array(heat_fn_xy(disc, obss, acts, nobss, minimal_xy=False, z_np=latent, norm_fn=norm_fn, **disc_args))
 
-        ngridlines = int(mazehalfwidth / cellhalfwidth)
-        xs = cellhalfwidth + np.linspace(-mazehalfwidth, mazehalfwidth, endpoint=False, num=ngridlines)
-        plt.vlines(xs, ymin=-mazehalfwidth, ymax=mazehalfwidth, colors='w', linewidths=1.5)
-        ys = cellhalfwidth + np.linspace(-mazehalfwidth, mazehalfwidth, endpoint=False, num=ngridlines)
-        plt.hlines(ys, xmin=-mazehalfwidth, xmax=mazehalfwidth, colors='w', linewidths=1.5)
+        vmin, vmax = None, None
+        if heat_max is not None:
+            if heat_max > 0:
+                vmin, vmax = 0, heat_max
+            elif heat_max < 0:
+                vmin, vmax = heat_max, -heat_max
+        plt.pcolormesh(
+            trans_arr2grid(nobss[:, 0]),
+            trans_arr2grid(nobss[:, 1]),
+            trans_arr2grid(rews),
+            shading='nearest', vmin=vmin, vmax=vmax)
+        plt.axis('tight')
+
+        plt.vlines(leftpts, ymin=-mazehalfwidth, ymax=mazehalfwidth, colors='w', linewidths=0.4)
+        plt.hlines(leftpts, xmin=-mazehalfwidth, xmax=mazehalfwidth, colors='w', linewidths=0.4)
 
         plt.tight_layout()
         return figure_to_image(fig)
 
-    def build_cdisc_heat_fig(self, disc, cellhalfwidth=0.2, mazehalfwidth=3.0, heat_max=None, norm_fn=None, gridsize=4):
-        fig = plt.figure(figsize=(int(5*3), int(4*3)))
+    def build_gdisc_heat_fig(self, disc, cellhalfwidth=0.2, mazehalfwidth=3.0, heat_max=None, norm_fn=None, gridsize=4, **disc_args):
+        fig = plt.figure(figsize=(int(5*3), int(5*3)))
 
-        modparam = 0.5 / cellhalfwidth
-        # obs_next
-        gpts = itertools.product(*[np.linspace(-mazehalfwidth, mazehalfwidth, 101).tolist() for _ in range(2)])
-        gpts = np.array([list(pt) for pt in gpts])
-        # obs
-        cpts = itertools.product(*[np.linspace(-mazehalfwidth, mazehalfwidth, 101).tolist() for _ in range(2)])
-        cpts = np.array([list(pt) for pt in cpts])
-        cpts = np.around(cpts * modparam) / modparam
-        # acts
-        acts = gpts - cpts
-        acts = acts/(np.max(acts)+1e-8)
+        mazepts = np.linspace(-mazehalfwidth, mazehalfwidth, 120, endpoint=False)[1::][::-1]*-1
+        centpts = np.floor((mazepts+cellhalfwidth) / (2*cellhalfwidth)) * 2*cellhalfwidth
+        leftpts = centpts - cellhalfwidth
+        diffscl = (mazepts-centpts)/cellhalfwidth
 
-        def get_heat_for_dir(dirv):
-            def heat_fn(s_np, a_np, s2_np):
-                with torch.no_grad():
-                    assert s_np.ndim == 2 and a_np.ndim == 2 and s2_np.ndim == 2
-                    s_th = torch.Tensor(norm_fn(s_np))
-                    a_th = torch.Tensor(a_np)
-                    s2_th = torch.Tensor(norm_fn(s2_np))
-                    z_th = torch.tile(torch.Tensor(dirv).unsqueeze(0), (s_th.size(0), 1))
-                    sz_th = torch.cat([s_th, z_th], 1)
-                    s2z_th = torch.cat([s2_th, z_th], 1)
-                    r_th = disc.discrim_net.get_reward(sz_th, a_th, s2z_th, pure_reward=True)[:, 0]
-                return r_th.data.numpy()
-            rews = get_heat_for_xy(cpts, acts, gpts, heat_fn, minimal=False)
-            return np.array(rews)
-
-        ngridlines = int(mazehalfwidth / cellhalfwidth)
-        xs = cellhalfwidth + np.linspace(-mazehalfwidth, mazehalfwidth, endpoint=False, num=ngridlines)
-        ys = cellhalfwidth + np.linspace(-mazehalfwidth, mazehalfwidth, endpoint=False, num=ngridlines)
-
-        if gridsize == 3:
-            thetas = np.linspace(0, 2*np.pi, num=(gridsize-1)*4, endpoint=False)
-            spposs = [6, 3, 2, 1, 4, 7, 8, 9]
-        if gridsize == 4:
-            offset = 2*np.pi/((gridsize-1)*4*2)
-            thetas = np.linspace(offset, 2*np.pi + offset, num=(gridsize-1)*4, endpoint=False)
-            spposs = [8, 4, 3, 2, 1, 5, 9, 13, 14, 15, 16, 12]
-        for i, (theta, sppos) in enumerate(zip(thetas, spposs)):
-            plt.subplot(gridsize, gridsize, sppos)
-            dirv = np.array([np.cos(theta), np.sin(theta)])
-            heats = get_heat_for_dir(dirv)
-            heatmap = plt.pcolormesh(
-                trans_arr2grid(gpts[:, 0]),
-                trans_arr2grid(gpts[:, 1]),
-                trans_arr2grid(heats),
-                shading='nearest')
-            if heat_max is not None:
-                if heat_max > 0:
-                    plt.clim(0, heat_max)
-                elif heat_max < 0:
-                    plt.clim(heat_max, -heat_max)
-            plt.colorbar(heatmap)
-            plt.vlines(xs, ymin=-mazehalfwidth, ymax=mazehalfwidth, colors='w', linewidths=1.5)
-            plt.hlines(ys, xmin=-mazehalfwidth, xmax=mazehalfwidth, colors='w', linewidths=1.5)
-
-        plt.tight_layout()
-        return figure_to_image(fig)
-
-    def build_gdisc_heat_fig(self, disc, cellhalfwidth=0.2, mazehalfwidth=3.0, heat_max=None, norm_fn=None, gridsize=4):
-        fig = plt.figure(figsize=(int(5*3), int(4*3)))
-
-        modparam = 0.5 / cellhalfwidth
-        # obs_next
-        gpts = itertools.product(*[np.linspace(-mazehalfwidth, mazehalfwidth, 101).tolist() for _ in range(2)])
-        gpts = np.array([list(pt) for pt in gpts])
-        # obs
-        cpts = itertools.product(*[np.linspace(-mazehalfwidth, mazehalfwidth, 101).tolist() for _ in range(2)])
-        cpts = np.array([list(pt) for pt in cpts])
-        cpts = np.around(cpts * modparam) / modparam
-        # acts
-        acts = gpts - cpts
-        acts = acts/(np.max(acts)+1e-8)
-
-        def get_heat_for_dir(dirv):
-            def heat_fn(s_np, a_np, s2_np):
-                with torch.no_grad():
-                    assert s_np.ndim == 2 and a_np.ndim == 2 and s2_np.ndim == 2
-                    s_th = torch.Tensor(norm_fn(s_np))
-                    a_th = torch.Tensor(a_np)
-                    s2_th = torch.Tensor(norm_fn(s2_np))
-                    z_th = torch.tile(torch.Tensor(dirv).unsqueeze(0), (s_th.size(0), 1))
-                    sz_th = torch.cat([s_th, z_th], 1)
-                    s2z_th = torch.cat([s2_th, z_th], 1)
-                    r_th = disc.discrim_net.get_reward(sz_th, a_th, s2z_th, pure_reward=True)[:, 0]
-                return r_th.data.numpy()
-            rews = get_heat_for_xy(cpts, acts, gpts, heat_fn, minimal=False)
-            return np.array(rews)
-
-        ngridlines = int(mazehalfwidth / cellhalfwidth)
-        xs = cellhalfwidth + np.linspace(-mazehalfwidth, mazehalfwidth, endpoint=False, num=ngridlines)
-        ys = cellhalfwidth + np.linspace(-mazehalfwidth, mazehalfwidth, endpoint=False, num=ngridlines)
+        obss = np.array([list(x) for x in itertools.product(*[centpts for _ in range(2)])])
+        nobss = np.array([list(x) for x in itertools.product(*[mazepts for _ in range(2)])])
+        acts = np.array([list(x) for x in itertools.product(*[diffscl for _ in range(2)])])
 
         if gridsize == 4:
-            ptx = np.linspace(-1, 1, num=gridsize+2, endpoint=True)[1:-1]
-            pty = np.linspace(-1, 1, num=gridsize+2, endpoint=True)[1:-1][::-1]
-            codes = itertools.product(pty, ptx)
-        for i, code in enumerate(codes):
-            code = code[::-1]
+            ptx = np.linspace(-2, 2, num=gridsize+2, endpoint=True)[1:-1]
+            pty = np.linspace(-2, 2, num=gridsize+2, endpoint=True)[1:-1][::-1]
+            latents = itertools.product(pty, ptx)
+
+        for i, latent in enumerate(latents):
             plt.subplot(gridsize, gridsize, i+1)
-            heats = get_heat_for_dir(code)
-            heatmap = plt.pcolormesh(
-                trans_arr2grid(gpts[:, 0]),
-                trans_arr2grid(gpts[:, 1]),
-                trans_arr2grid(heats),
-                shading='nearest')
+
+            latent = latent[::-1]
+            rews = np.array(heat_fn_xy(disc, obss, acts, nobss, z_np=latent, minimal_xy=False, norm_fn=norm_fn, **disc_args))
+
+            vmin, vmax = None, None
             if heat_max is not None:
                 if heat_max > 0:
-                    plt.clim(0, heat_max)
+                    vmin, vmax = 0, heat_max
                 elif heat_max < 0:
-                    plt.clim(heat_max, -heat_max)
-            plt.colorbar(heatmap)
-            plt.vlines(xs, ymin=-mazehalfwidth, ymax=mazehalfwidth, colors='w', linewidths=1.5)
-            plt.hlines(ys, xmin=-mazehalfwidth, xmax=mazehalfwidth, colors='w', linewidths=1.5)
+                    vmin, vmax = heat_max, -heat_max
+            plt.pcolormesh(
+                trans_arr2grid(nobss[:, 0]),
+                trans_arr2grid(nobss[:, 1]),
+                trans_arr2grid(rews)[:-1, :-1],
+                shading='flat', vmin=vmin, vmax=vmax)
+            plt.axis('tight')
+
+            plt.vlines(leftpts, ymin=-mazehalfwidth, ymax=mazehalfwidth, colors='w', linewidths=0.4)
+            plt.hlines(leftpts, xmin=-mazehalfwidth, xmax=mazehalfwidth, colors='w', linewidths=0.4)
 
         plt.tight_layout()
         return figure_to_image(fig)
@@ -583,6 +614,19 @@ class Agent:
         plt.tight_layout()
         return figure_to_image(fig)
 
+def heat_fn(disc, s_np, a_np, s2_np, z_np=None, norm_fn=lambda x:x, **disc_args):
+    assert s_np.ndim == 2 and a_np.ndim == 2 and s2_np.ndim == 2
+    # set pure reward to True if not set
+    disc_args['pure_reward'] = disc_args.get('pure_reward', True)
+    with torch.no_grad():
+        s_th = torch.Tensor(norm_fn(s_np))
+        a_th = torch.Tensor(a_np)
+        if z_np is not None:
+            z_th = torch.tile(torch.Tensor(z_np).unsqueeze(0), (s_th.size(0), 1))
+            s_th = torch.cat([s_th, z_th], 1)
+        r_th = disc.discrim_net.get_reward(s_th, a_th, **disc_args)[:, 0]
+    return r_th.data.numpy()
+
 def get_obs_from_xy(state_xy):
     assert state_xy.ndim == 2
     nobs = state_xy.shape[0]
@@ -591,11 +635,11 @@ def get_obs_from_xy(state_xy):
     observation[:, 3:5] = state_xy.copy()
     return observation
 
-def get_heat_for_xy(obs_xy, act, nobs_xy, heat_fn, minimal=False):
-    obs = get_obs_from_xy(obs_xy) if not minimal else obs_xy
-    obs_next = get_obs_from_xy(nobs_xy) if not minimal else nobs_xy
+def heat_fn_xy(disc, obs_xy, act, nobs_xy, minimal_xy=False, z_np=None, norm_fn=lambda x:x, **disc_args):
+    obs = get_obs_from_xy(obs_xy) if not minimal_xy else obs_xy
+    obs_next = get_obs_from_xy(nobs_xy) if not minimal_xy else nobs_xy
     act = act
-    return heat_fn(obs, act, obs_next)
+    return heat_fn(disc, obs, act, obs_next, z_np=z_np, norm_fn=norm_fn, **disc_args)
 
 def trans_arr2grid(arr):
     arr_shape = list(arr.shape)

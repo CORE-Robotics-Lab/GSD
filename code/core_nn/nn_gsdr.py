@@ -87,44 +87,77 @@ class SNDecoder(nn.Module):
         return code_lprob
 
 class PairDiscriminator(Discriminator):
-    def __init__(self, state_dim, action_dim, use_action_not_next_state=False,
-                 shaped_reward=False, offset_reward=False, symmetric=False, gamma=1.0,
+    def __init__(self, input_dim, action_dim, encode_dim=0, use_action_not_next_state=False,
+                 shaped_reward=False, offset_reward=False, symmetric=False,
+                 crew_grew=False,
+                 gamma=1.0,
                  *args, **kwargs):
-        self.state_dim = state_dim
+        self.input_dim = input_dim
         self.action_dim = action_dim
+        self.encode_dim = encode_dim
         self.symmetric = symmetric
+        self.crew_grew = crew_grew
+        self.gamma = gamma
         self.use_action_not_next_state = use_action_not_next_state
-        if self.symmetric:
-            if self.use_action_not_next_state:
-                print('Invalid with symmetric=True')
-            # function only takes in state dim
-            input_dim = state_dim
-        else:
-            # function takes in state, next state dim
-            input_dim = state_dim*2
-            if self.use_action_not_next_state:
-                input_dim = state_dim+action_dim
-        super().__init__(input_dim, 0, *args, **kwargs)
         self.shaped_reward = shaped_reward
         self.offset_reward = offset_reward
+
+        # check input is state, next state instead of next action
+        if self.symmetric and self.use_action_not_next_state: assert False, 'Invalid with symmetric=True'
+        # check encode_dim != 0
+        if self.crew_grew: assert self.encode_dim != 0
+
+        if self.symmetric:
+            # function only takes in state dim
+            nn_input_dim = input_dim
+        else:
+            # function takes in state, next state dim
+            nn_input_dim = input_dim*2
+            if self.use_action_not_next_state:
+                nn_input_dim = input_dim+action_dim
+        super().__init__(nn_input_dim, 0, *args, **kwargs)
+
         if self.shaped_reward:
-            self.gamma = gamma
             self.potential_layers = nn.ModuleList()
-            last_dim = state_dim
+            last_dim = input_dim
             for nh in [100, 100, 1]:
                 self.potential_layers.append(nn.Linear(last_dim, nh))
                 last_dim = nh
+
         _ro_init = -self.clip/2 if self.clip > 0 else 0
         if self.offset_reward:
             self.reward_offset = nn.Parameter(torch.ones(())*_ro_init)
         else:
             self.reward_offset = torch.ones(())*_ro_init
 
+        if self.crew_grew:
+            if self.symmetric: raise NotImplementedError
+            # input_dim is sz and nn_input_dim is sz + a
+            input_dim_global = nn_input_dim - self.encode_dim
+            self.global_affine_layers = nn.ModuleList()
+            last_dim = input_dim_global
+            for nh in [100, 100]:
+                self.global_affine_layers.append(nn.Linear(last_dim, nh))
+                last_dim = nh
+            self.global_score_out = nn.Linear(last_dim, 1)
+            self.global_score_out.weight.data.mul_(0.1)
+            self.global_score_out.bias.data.mul_(0.0)
+
     # copied from irl.py
     def _forward_reward(self, x):
         for affine in self.affine_layers:
             x = self.activation(affine(x))
         x = self.score_out(x) 
+        if self.clip > 0:   # if clip, we use sigmoid to bound in (0, clip) (positive)
+            x = torch.sigmoid(x) * self.clip 
+        if self.clip < 0:   # tanh to bound in (clip, -clip)
+            x = torch.tanh(x) * -self.clip 
+        return x
+
+    def _forward_global(self, x):
+        for global_affine in self.global_affine_layers:
+            x = self.activation(global_affine(x))
+        x = self.global_score_out(x) 
         if self.clip > 0:   # if clip, we use sigmoid to bound in (0, clip) (positive)
             x = torch.sigmoid(x) * self.clip 
         if self.clip < 0:   # tanh to bound in (clip, -clip)
@@ -139,24 +172,41 @@ class PairDiscriminator(Discriminator):
     # used by gp regularizer and everything else
     # to avoid modifying forward in gp regularizer
     # we split and handle concated here
-    def forward(self, x, pure_reward=False):
-        # assert x.shape[1] == self.state_dim*2 + self.action_dim, NotImplemented
-        assert x.shape[1] == self.state_dim + self.action_dim, 's, a, ns form not implemented'
-        s = x[:, :self.state_dim]
-        ac = x[:, self.state_dim:self.state_dim + self.action_dim]
-        # ns = x[:, self.state_dim + self.action_dim:]
+    def forward(self, x, pure_reward=False, pure_global=False, pure_local=False):
+        assert x.shape[1] == self.input_dim + self.action_dim, 's, a, ns form not implemented'
+        s = x[:, :self.input_dim]
+        ac = x[:, self.input_dim:self.input_dim + self.action_dim]
+        # ns = x[:, self.input_dim + self.action_dim:]
+
+        r_ret_global = 0
+        if self.crew_grew:
+            s_only = x[:, :self.input_dim-self.encode_dim]
+            if self.use_action_not_next_state and not self.symmetric:
+                input_vec = torch.cat([s_only, ac], 1)
+            else:
+                raise NotImplementedError
+            r_ret_global = self._forward_global(input_vec)
+            if pure_global:
+                return r_ret_global
+
+        r_ret_local = 0
         if self.symmetric:
             raise NotImplementedError
             # r_s = self._forward_reward(s)
             # r_ns = self._forward_reward(ns)
-            # r_ret = (r_s + r_ns)/2
+            # r_ret_local = (r_s + r_ns)/2
         else:
             if self.use_action_not_next_state:
                 input_vec = torch.cat([s, ac], 1)
             else:
                 raise NotImplementedError
                 # input_vec = torch.cat([s, ns], 1)
-            r_ret = self._forward_reward(input_vec)
+            r_ret_local = self._forward_reward(input_vec)
+            if pure_local:
+                return r_ret_local
+
+        r_ret = r_ret_global + r_ret_local
+
         # reward shaping is disabled for limit and disc reward calculation
         if not pure_reward:
             if self.shaped_reward:
@@ -172,3 +222,35 @@ class PairDiscriminator(Discriminator):
     def get_reward(self, *args, **kwargs):
         inp = torch.cat(args, 1)
         return self.forward(inp, **kwargs)
+
+# adapted from https://github.com/AntixK/PyTorch-VAE/blob/master/models/vq_vae.py
+# no straight through gradients as encoder outs are not used downstream
+# normalizes vectors before distance computations == cosine distances
+class VectorQuantizer(nn.Module):
+    def __init__(self, num_embeds, dim_embeds, normalize=True):
+        super(VectorQuantizer, self).__init__()
+        self.num_embeds = num_embeds
+        self.dim_embeds = dim_embeds
+        self.normalize = normalize
+
+        self.embedding = nn.Embedding(self.num_embeds, self.dim_embeds)
+        self.embedding.weight.data.normal_(0, 1)
+
+    def forward(self, inputs):
+        embeds = self.embedding.weight
+        if self.normalize:
+            embeds = normalize_tens(embeds)
+            inputs = normalize_tens(inputs)
+
+        # Compute L2 distance between inputs and embedding weights
+        dist = torch.sum(inputs ** 2, dim=1, keepdim=True) + \
+               torch.sum(embeds ** 2, dim=1) - \
+               2 * torch.matmul(inputs, embeds.t())
+
+        # Get the encoding that has the min distance, convert to one-hot encodings
+        encoding_inds = torch.argmin(dist, dim=1).unsqueeze(1)
+        encoding_one_hot = torch.zeros(encoding_inds.size(0), self.num_embeds)
+        encoding_one_hot.scatter_(1, encoding_inds, 1)
+        quantized_inputs = torch.matmul(encoding_one_hot, embeds)
+
+        return quantized_inputs

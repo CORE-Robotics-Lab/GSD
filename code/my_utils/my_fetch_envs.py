@@ -261,6 +261,9 @@ class FetchPushDouble(fetch_env.FetchEnv, gymutils.EzPickle):
 
 
 class FetchPickPlace(fetch_env.FetchEnv, gymutils.EzPickle):
+    def _get_asset_file(self):
+        return "assets/robotics/fetch/pickplace.xml"
+
     def __init__(self, reward_type=''):
         initial_qpos = {
             "robot0:slide0": 0.405,
@@ -270,7 +273,7 @@ class FetchPickPlace(fetch_env.FetchEnv, gymutils.EzPickle):
         }
         fetch_env.FetchEnv.__init__(
             self,
-            os.path.join(os.path.dirname(__file__), "assets/robotics/fetch/pickplace.xml"),
+            os.path.join(os.path.dirname(__file__), self._get_asset_file()),
             has_object=True,
             block_gripper=False,
             n_substeps=20,
@@ -286,6 +289,11 @@ class FetchPickPlace(fetch_env.FetchEnv, gymutils.EzPickle):
         gymutils.EzPickle.__init__(self, reward_type=reward_type)
         self.init_obs = None
         assert self.has_object
+
+    def reset(self, *args, **kwargs):
+        obs = super().reset(*args, **kwargs)
+        self.history = [obs.copy()]
+        return obs
 
     def _reset_sim(self):
         self.sim.set_state(self.initial_state)
@@ -363,18 +371,23 @@ class FetchPickPlace(fetch_env.FetchEnv, gymutils.EzPickle):
         self.sim.step()
         self._step_callback()
         obs = self._get_obs()
+        self.history.append(obs.copy())
 
         done = False
-        info = {
-            'obj_pos_y': obs['observation'][4],
-        }
+        info = self.get_info(prev_obs, obs, self.goal, action)
         reward = self.compute_reward(prev_obs, obs, self.goal, info)
         return obs, reward, done, info
+
+    def get_info(self, prev_obs, curr_obs, goal, action):
+        return {
+            'obj_pos_y': curr_obs['observation'][4],
+        }
 
     def compute_reward(self, prev_obs, curr_obs, goal, info):
         o1_pos = curr_obs['observation'][3:6]
         r_ret = -np.abs(o1_pos[0] - self.tgt_obj_x)
         return r_ret
+
 
 class FetchPickPlaceWide(FetchPickPlace):
 
@@ -400,3 +413,135 @@ class FetchPickPlaceWide(FetchPickPlace):
         obs = super()._get_obs()
         obs['observation'] = np.concatenate([obs['observation'], robot_qpos])
         return obs
+
+
+class FetchRect(FetchPickPlaceWide):
+
+    def get_info(self, prev_obs, curr_obs, goal, action):
+        info = {}
+
+        # default output
+        info['placed_pos_xy'] = np.array([-1.0, 0.75])
+
+        # z corrdinates of the object
+        zposs = np.array([x['observation'][5] for x in self.history])
+        # updated if picked and placed
+        picked_ts = ((zposs[1:] - zposs[0]) > 0.02).tolist()
+        if True in picked_ts:
+            picked_ts_last = len(picked_ts) - 1 - picked_ts[::-1].index(True)
+            placed_ts = ((zposs[1:] - zposs[0]) < 0.03).tolist()
+            if True in placed_ts[picked_ts_last:]:
+                info['placed_pos_xy'] = curr_obs['observation'][3:5]
+
+        return info
+
+    def _in_bounds(self, val, interval):
+        return interval[0] <= val and val <= interval[1]
+
+    def compute_reward(self, prev_obs, curr_obs, goal, info):
+        reward = 0
+        # z corrdinates of the object
+        cpos = curr_obs['observation'][3:6]
+        zposs = np.array([x['observation'][5] for x in self.history])
+
+        # check if picked
+        picked_ts = ((zposs[1:] - zposs[0]) > 0.02).tolist()
+        if True in picked_ts:
+            reward += 1
+
+            # check if picked after placing
+            picked_ts_last = len(picked_ts) - 1 - picked_ts[::-1].index(True)
+            placed_ts = ((zposs[1:] - zposs[0]) < 0.03).tolist()
+            if True in placed_ts[picked_ts_last:]:
+                reward += 1
+
+                # check if on the table
+                within_x = self._in_bounds(cpos[0], [1.09, 1.43])
+                within_y = self._in_bounds(cpos[1], [0.33, 1.17])
+                ontable = self._in_bounds(cpos[2], [0.39, 0.44])
+                if within_x and within_y and ontable:
+                    reward += 1
+
+        return reward
+
+
+class FetchSquare(FetchPickPlaceWide):
+    def _get_asset_file(self):
+        return "assets/robotics/fetch/square.xml"
+
+    def _reset_sim(self):
+        # reset stored
+        self.sim.set_state(self.initial_state)
+
+        # set desired obj start pose
+        obs_xy_init = np.array([1.20, 0.75])
+        gripper_ht = 0.2
+
+        # set object location
+        obj0_qpos = self.sim.data.get_joint_qpos("object0:joint").copy()
+        obj0_qpos[:2] = obs_xy_init
+        self.sim.data.set_joint_qpos("object0:joint", obj0_qpos)
+        self.sim.forward()
+
+        # move end effector above object
+        gripper_target = obj0_qpos[:3] + np.array([0, 0, gripper_ht])
+        gripper_rotation = np.array([1.0, 0.0, 1.0, 0.0])
+        self.sim.data.set_mocap_pos("robot0:mocap", gripper_target)
+        self.sim.data.set_mocap_quat("robot0:mocap", gripper_rotation)
+        for _ in range(10):
+            self.sim.step()
+
+        # Extract information for sampling goals.
+        self.initial_gripper_xpos = self.sim.data.get_site_xpos("robot0:grip").copy()
+        if self.has_object:
+            self.height_offset = self.sim.data.get_site_xpos("object0")[2]
+
+        self.init_obs = self._get_obs()
+        return True
+
+    def get_info(self, prev_obs, curr_obs, goal, action):
+        info = {}
+
+        # default output
+        info['placed_pos_xy'] = np.array([-1.0, 0.75])
+
+        # z corrdinates of the object
+        zposs = np.array([x['observation'][5] for x in self.history])
+        # updated if picked and placed
+        picked_ts = ((zposs[1:] - zposs[0]) > 0.02).tolist()
+        if True in picked_ts:
+            picked_ts_last = len(picked_ts) - 1 - picked_ts[::-1].index(True)
+            placed_ts = ((zposs[1:] - zposs[0]) < 0.03).tolist()
+            if True in placed_ts[picked_ts_last:]:
+                info['placed_pos_xy'] = curr_obs['observation'][3:5]
+
+        return info
+
+    def _in_bounds(self, val, interval):
+        return interval[0] <= val and val <= interval[1]
+
+    def compute_reward(self, prev_obs, curr_obs, goal, info):
+        reward = 0
+        # z corrdinates of the object
+        cpos = curr_obs['observation'][3:6]
+        zposs = np.array([x['observation'][5] for x in self.history])
+
+        # check if picked
+        picked_ts = ((zposs[1:] - zposs[0]) > 0.02).tolist()
+        if True in picked_ts:
+            reward += 1
+
+            # check if picked after placing
+            picked_ts_last = len(picked_ts) - 1 - picked_ts[::-1].index(True)
+            placed_ts = ((zposs[1:] - zposs[0]) < 0.03).tolist()
+            if True in placed_ts[picked_ts_last:]:
+                reward += 1
+
+                # check if on the table
+                within_x = self._in_bounds(cpos[0], [0.08, 1.6])
+                within_y = self._in_bounds(cpos[1], [0.3, 1.2])
+                ontable = self._in_bounds(cpos[2], [0.39, 0.44])
+                if within_x and within_y and ontable:
+                    reward += 1
+
+        return reward

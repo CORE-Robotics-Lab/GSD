@@ -16,6 +16,7 @@ args.norm_obs = 0
 env = make_env(args)[0]
 
 RENDER = args.render
+RENDER_FRAMES = False
 CHEETAH = True
 
 if CHEETAH:
@@ -25,6 +26,9 @@ if CHEETAH:
     action_dim = env.action_space.shape[0]
     action_bound = float(env.action_space.high[0])
     n_episodes = 5
+    # n_episodes = 1
+    if RENDER_FRAMES:
+        n_episodes = 1
 
 rollouts = []
 for latent in latent_values:
@@ -48,6 +52,7 @@ for latent in latent_values:
         acts_list = []
         rews_list = []
         info_list = []
+        frames_list = []
 
         t = 0
         while not done:
@@ -61,6 +66,15 @@ for latent in latent_values:
             # action += np.random.randn(*action.shape)*0.01
             obs, rew, done, info = env.step(action)
 
+            if RENDER_FRAMES:
+                frames_list.append(env.render(
+                    mode='rgb_array',
+                    width=512,
+                    height=512,
+                ))
+                if t == 400:
+                    done = True
+            
             obss_list.append(obs.copy())
             acts_list.append(action.copy())
             rews_list.append(rew)
@@ -77,8 +91,10 @@ for latent in latent_values:
             'observations': np.array(obss_list)[:-1],
             'actions': np.array(acts_list),
             'rewards': np.array(rews_list),
+            'infos': info_list,
             'latent': np.array(latent).reshape(1, -1),
             'velocity': np.mean([info['current_vel'] for info in info_list]),
+            'frames': frames_list,
         }
         rollouts.append(r)
 
@@ -119,15 +135,46 @@ expert_masks = np.concatenate(expert_masks_list, axis=0)
 expert_codes = np.concatenate([d['latent'] for d in rollouts], axis=0)
 expert_ids = np.concatenate([np.ones_like(d['rewards'])*i for i, d in enumerate(rollouts)], axis=0)
 
-# from matplotlib import pyplot as plt
-# plt.figure()
-# plt.figure(figsize=(5, 5))
-# plt.xlim((-3, 3)); plt.ylim((-3, 3))
-# for d in rollouts[::2]:
-#     sxy = d['observations'] + np.random.randn(*d['observations'].shape)*0.0
-#     plt.plot(sxy[:, 0], sxy[:, 1], 'k', linewidth=1)
-# plt.tight_layout()
-# plt.savefig(os.path.join(DSTDIR, f"{env_name}_vx.png"))
+if RENDER_FRAMES:
+    import imageio
+    for ir, r in enumerate(rollouts):
+        vidfname = os.path.join(DSTDIR, f"{env_name}_vid_{ir}.mp4")
+        imageio.mimsave(vidfname, r['frames'], fps=60)
+        print('Saved', vidfname)
+    framefname = os.path.join(DSTDIR, f"{env_name}_frame.png")
+    imageio.imsave(framefname, rollouts[0]['frames'][0])
+    print('Saved', framefname)
+
+from matplotlib import pyplot as plt
+plt.figure(figsize=(5, 3))
+# plt.xlim((0.5, 5.5)); plt.ylim((-1, 1))
+plt.xlim((-50, 1050)); plt.ylim((-0.5, 6.5))
+colors = ['red', 'yellow', 'green', 'cyan', 'blue']
+names = ['First', 'Second', 'Third', 'Fourth', 'Fifth']
+for ir, r in enumerate(rollouts):
+    curr_label = names[ir//5] if ir % 5 == 0 else None
+
+    # plt.scatter([r['velocity']], [0], color=colors[ir//5], label=curr_label, marker='|', s=20)
+
+    vels = np.array([info['current_vel'] for info in r['infos']])
+    vels = np.convolve(vels, np.ones((50))/50, mode='valid')
+    plt.plot(np.arange(vels.shape[0]), vels, color=colors[ir//5], label=curr_label)
+
+# plt.yticks([])
+# plt.xticks([1, 2, 3, 4, 5], fontsize=10)
+# plt.xlabel('HalfCheetah: Velocity', fontsize=10)
+plt.title('HalfCheetah: Velocity vs Timestep', fontsize=12)
+plt.ylabel('Velocity (smoothed, m/s)', fontsize=10)
+plt.xlabel('Timestep', fontsize=10)
+plt.grid()
+# plt.legend(ncol=1, handletextpad=0.1, labelspacing=0.1, handlelength=1.0)
+handles, labels = plt.gca().get_legend_handles_labels()
+legs = plt.legend(handles, labels, ncol=5, columnspacing=1.0, handletextpad=0.4, handlelength=0.5, fancybox=True, fontsize=10, markerscale=2)
+for legobj in legs.legendHandles: legobj.set_linewidth(5)
+plotfname = os.path.join(DSTDIR, f"{env_name}_demos.png")
+plt.tight_layout()
+plt.savefig(plotfname)
+print('Saved', plotfname)
 
 fname = f"{env_name}_vx.h5"
 fpath = os.path.join(DSTDIR, fname)

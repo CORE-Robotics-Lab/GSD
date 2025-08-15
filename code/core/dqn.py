@@ -95,7 +95,7 @@ class Clipped_DDQN(DQN):
         self.value_net_target = Value(self.state_dim, output_dim=self.action_num, hidden_size=args.hidden_size, activation=args.activation).to(device)
         self.value_net_target_2 = Value(self.state_dim, output_dim=self.action_num, hidden_size=args.hidden_size, activation=args.activation).to(device)
 
-        self.optimizer_value = torch.optim.Adam( list(self.value_net.parameters()) + list(self.value_net_2.parameters()), lr=args.learning_rate_pv)  
+        self.optimizer_value = torch.optim.Adam(list(self.value_net.parameters()) + list(self.value_net_2.parameters()), lr=args.learning_rate_pv)  
         self.hard_update(self.value_net_target, self.value_net)
         self.hard_update(self.value_net_target_2, self.value_net_2)
 

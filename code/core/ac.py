@@ -23,7 +23,7 @@ class AC():
         self.policy_net = Policy_Gaussian(self.state_dim, self.action_dim, hidden_size=args.hidden_size, activation=args.activation, param_std=0, log_std=args.log_std, a_bound=self.a_bound, squash_action=0).to(device)
         self.value_net = Value(self.state_dim, hidden_size=args.hidden_size, activation=args.activation).to(device)
 
-        self.optimizer_policy = torch.optim.Adam(self.policy_net.parameters(), lr=args.learning_rate_pv)
+        self.optimizer_policy = torch.optim.Adam(self.policy_net.parameters(), lr=args.learning_rate_pv, weight_decay=args.wd_policy)
         self.optimizer_value = torch.optim.Adam(self.value_net.parameters(), lr=args.learning_rate_pv)
         
     def update_curriculum(self, *args, **kwargs):
@@ -242,7 +242,7 @@ class PPO(AC):
         self.full_batch = True 
         self.update_type = "on_policy"
 
-    def initilize_nets(self, args):                
+    def initilize_nets(self, args):  
         if self.separate_net:
             if self.is_discrete:
                 self.policy_net = Policy_Categorical(self.state_dim, self.a_bound, hidden_size=args.hidden_size, activation=args.activation).to(device)
@@ -251,8 +251,8 @@ class PPO(AC):
 
             self.value_net = Value(self.state_dim, hidden_size=args.hidden_size, activation=args.activation).to(device)
 
-            self.optimizer_policy = torch.optim.Adam( self.policy_net.parameters(), lr=args.learning_rate_pv)
-            self.optimizer_value = torch.optim.Adam( self.value_net.parameters(), lr=args.learning_rate_pv)
+            self.optimizer_policy = torch.optim.Adam(self.policy_net.parameters(), lr=args.learning_rate_pv, weight_decay=args.wd_policy)
+            self.optimizer_value = torch.optim.Adam(self.value_net.parameters(), lr=args.learning_rate_pv)
         else:
             if self.is_discrete:
                 from core_nn.nn_policy import Policy_Categorical_V
@@ -262,7 +262,7 @@ class PPO(AC):
                 self.policy_net = Policy_Gaussian_V(self.state_dim, self.action_dim, hidden_size=args.hidden_size, activation=args.activation, param_std=0, log_std=args.log_std, a_bound=self.a_bound, squash_action=0).to(device)
 
             self.value_net = self.policy_net 
-            self.optimizer_pv = torch.optim.Adam( self.policy_net.parameters(), lr=args.learning_rate_pv)
+            self.optimizer_pv = torch.optim.Adam(self.policy_net.parameters(), lr=args.learning_rate_pv, weight_decay=args.wd_policy)
 
     def update_policy(self, states, actions, next_states, rewards, masks):
         with torch.no_grad():
@@ -345,12 +345,12 @@ class SAC(AC):
         self.policy_net_target = Policy_Gaussian(self.state_dim, self.action_dim, hidden_size=args.hidden_size, activation=args.activation, param_std=1, log_std=args.log_std, a_bound=self.a_bound, squash_action=1).to(device)
 
         self.hard_update(self.policy_net_target, self.policy_net)
-        self.optimizer_policy = torch.optim.Adam(self.policy_net.parameters(), lr=args.learning_rate_pv)
+        self.optimizer_policy = torch.optim.Adam(self.policy_net.parameters(), lr=args.learning_rate_pv, weight_decay=args.wd_policy)
 
         self.value_net = Value_2(self.state_dim + self.action_dim, hidden_size=args.hidden_size, activation=args.activation).to(device)
         self.value_net_target = Value_2(self.state_dim + self.action_dim, hidden_size=args.hidden_size, activation=args.activation).to(device)
 
-        self.optimizer_value = torch.optim.Adam( self.value_net.parameters(), lr=args.learning_rate_pv)
+        self.optimizer_value = torch.optim.Adam(self.value_net.parameters(), lr=args.learning_rate_pv)
         self.hard_update(self.value_net_target, self.value_net)
 
         self.target_entropy = -torch.Tensor(1).fill_(args.target_entropy_scale * self.action_dim).to(device)
@@ -426,8 +426,8 @@ class TD3(AC):
         self.value_net_target_1 = Value(self.state_dim + self.action_dim, hidden_size=args.hidden_size, activation=args.activation).to(device)
         self.value_net_target_2 = Value(self.state_dim + self.action_dim, hidden_size=args.hidden_size, activation=args.activation).to(device)
 
-        self.optimizer_policy = torch.optim.Adam(self.policy_net.parameters(), lr=args.learning_rate_pv)
-        self.optimizer_value = torch.optim.Adam( list(self.value_net_1.parameters()) + list(self.value_net_2.parameters()), lr=args.learning_rate_pv)
+        self.optimizer_policy = torch.optim.Adam(self.policy_net.parameters(), lr=args.learning_rate_pv, weight_decay=args.wd_policy)
+        self.optimizer_value = torch.optim.Adam(list(self.value_net_1.parameters()) + list(self.value_net_2.parameters()), lr=args.learning_rate_pv)
         self.hard_update(self.value_net_target_1, self.value_net_1)
         self.hard_update(self.value_net_target_2, self.value_net_2)
 

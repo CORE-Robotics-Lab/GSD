@@ -1,0 +1,2145 @@
+logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00001_1_clip_discriminator=10,dr_cc=0.9500,seed=1_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s1/08.12_09.29.40/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s1
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00001_1_clip_discriminator=10,dr_cc=0.9500,seed=1_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s1/08.12_09.29.40/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00001_1_clip_discriminator=10,dr_cc=0.9500,seed=1_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s1/08.12_09.29.40/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 6.987 12.433021796811907 51.0 0.0
+LR 0.137 0.243784741113959 1.0 0.0
+SR 0.125
+WARN!! Successful samples less than 100. Subsampling
+DV50 -5.1679380372844665
+logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00003_3_clip_discriminator=10,dr_cc=0.9500,seed=2_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s2/08.12_09.29.41/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s2
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00003_3_clip_discriminator=10,dr_cc=0.9500,seed=2_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s2/08.12_09.29.41/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00003_3_clip_discriminator=10,dr_cc=0.9500,seed=2_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s2/08.12_09.29.41/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 10.388 15.231817225794169 51.0 0.0
+LR 0.20600000000000002 0.30193376757163154 1.0 0.0
+SR 0.205
+WARN!! Successful samples less than 100. Subsampling
+DV50 -5.106671051766654
+logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00005_5_clip_discriminator=10,dr_cc=0.9500,seed=3_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s3/08.12_09.29.40/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s3
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00005_5_clip_discriminator=10,dr_cc=0.9500,seed=3_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s3/08.12_09.29.40/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00005_5_clip_discriminator=10,dr_cc=0.9500,seed=3_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s3/08.12_09.29.40/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 22.234 19.04562007391726 51.0 0.0
+LR 0.436 0.3735023426968029 1.0 0.0
+SR 0.465
+WARN!! Successful samples less than 100. Subsampling
+DV50 -3.91895653182063
+logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00007_7_clip_discriminator=10,dr_cc=0.9500,seed=4_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s4/08.12_09.29.39/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s4
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00007_7_clip_discriminator=10,dr_cc=0.9500,seed=4_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s4/08.12_09.29.39/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00007_7_clip_discriminator=10,dr_cc=0.9500,seed=4_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s4/08.12_09.29.39/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 12.375 15.192760611554437 51.0 0.0
+LR 0.243 0.29791106055331346 1.0 0.0
+SR 0.2
+WARN!! Successful samples less than 100. Subsampling
+DV50 -4.463415889328163
+logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00009_9_clip_discriminator=10,dr_cc=0.9500,seed=5_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s5/08.12_09.29.41/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s5
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00009_9_clip_discriminator=10,dr_cc=0.9500,seed=5_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s5/08.12_09.29.41/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/ablo/run_2024-08-12_09-28-52/run_d0eea_00009_9_clip_discriminator=10,dr_cc=0.9500,seed=5_2024-08-12_09-28-52/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g0_s5/08.12_09.29.41/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 4.079 9.781838221929455 51.0 0.0
+LR 0.08 0.19183326093250877 1.0 0.0
+SR 0.06
+WARN!! Successful samples less than 100. Subsampling
+DV50 -5.484091103492406
+logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00009_9_dr_cc=0.9500,seed=5_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s5/06.06_02.39.30/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s5
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00009_9_dr_cc=0.9500,seed=5_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s5/06.06_02.39.30/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 26.668000000000003 19.348854643104847 51.0 0.0
+LR 0.523 0.37930330871217033 1.0 0.0
+SR 0.57
+DV50 -5.243975752086851
+logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00007_7_dr_cc=0.9500,seed=4_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s4/06.06_02.39.32/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s4
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00007_7_dr_cc=0.9500,seed=4_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s4/06.06_02.39.32/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 35.637 14.964559164906929 51.0 0.0
+LR 0.7 0.2918903903865285 1.0 0.0
+SR 0.815
+DV50 -5.854611630058481
+logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00005_5_dr_cc=0.9500,seed=3_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s3/06.06_02.39.31/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s3
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00005_5_dr_cc=0.9500,seed=3_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s3/06.06_02.39.31/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 25.813000000000002 20.93037101916734 51.0 0.0
+LR 0.507 0.41079313528831035 1.0 0.0
+SR 0.545
+DV50 -5.887613220551558
+logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00003_3_dr_cc=0.9500,seed=2_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s2/06.06_02.39.31/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s2
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00003_3_dr_cc=0.9500,seed=2_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s2/06.06_02.39.31/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 28.129 19.982161019269164 51.0 0.0
+LR 0.5519999999999999 0.3920408142017869 1.0 0.0
+SR 0.62
+DV50 -5.185361292289133
+logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00001_1_dr_cc=0.9500,seed=1_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s1/06.06_02.39.32/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s1
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/ig/run_2024-06-06_02-38-49/run_6e9eb_00001_1_dr_cc=0.9500,seed=1_2024-06-06_02-38-49/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg00_ds0.001_s1/06.06_02.39.32/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 21.576999999999998 18.78277058902653 51.0 0.0
+LR 0.424 0.368 1.0 0.0
+SR 0.43
+WARN!! Successful samples less than 100. Subsampling
+DV50 -4.018724681904057
+logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00039_39_dl_scale=0.5000,dr_cc=0.9500,seed=5_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s5/06.06_02.37.29/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s5
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00039_39_dl_scale=0.5000,dr_cc=0.9500,seed=5_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s5/06.06_02.37.29/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 45.339000000000006 7.044464422509351 51.0 20.4
+LR 0.889 0.13812675338253627 1.0 0.4
+SR 0.985
+DV50 -4.615072351446111
+logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00031_31_dl_scale=0.5000,dr_cc=0.9500,seed=4_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s4/06.06_02.37.27/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s4
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00031_31_dl_scale=0.5000,dr_cc=0.9500,seed=4_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s4/06.06_02.37.27/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 45.79800000000001 7.700155582843766 51.0 20.4
+LR 0.8980000000000001 0.15098344280085813 1.0 0.4
+SR 0.975
+DV50 -4.451696568273155
+logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00023_23_dl_scale=0.5000,dr_cc=0.9500,seed=3_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s3/06.06_02.37.29/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s3
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00023_23_dl_scale=0.5000,dr_cc=0.9500,seed=3_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s3/06.06_02.37.29/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 43.14200000000001 8.451404380338218 51.0 20.4
+LR 0.846 0.16578299068360422 1.0 0.4
+SR 0.96
+DV50 -3.2876172864213493
+logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00015_15_dl_scale=0.5000,dr_cc=0.9500,seed=2_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s2/06.06_02.37.28/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s2
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00015_15_dl_scale=0.5000,dr_cc=0.9500,seed=2_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s2/06.06_02.37.28/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 46.411 7.108648183726636 51.0 20.4
+LR 0.9109999999999999 0.13812675338253627 1.0 0.4
+SR 0.99
+DV50 -5.001957351495059
+logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00007_7_dl_scale=0.5000,dr_cc=0.9500,seed=1_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s1/06.06_02.37.28/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s1
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/igsn/run_2024-06-06_02-36-46/run_25ac5_00007_7_dl_scale=0.5000,dr_cc=0.9500,seed=1_2024-06-06_02-36-47/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0000_rc0.95_reg10_ds0.500_s1/06.06_02.37.28/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 45.135 7.5257408273205915 51.0 20.4
+LR 0.885 0.14756354563373703 1.0 0.4
+SR 0.985
+DV50 -4.6271451696881885
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00018_18_clip_discriminator=0,dr_cc=0.9500,seed=5_2024-06-02_22-55-56/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s5/06.03_05.56.23/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s5
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00018_18_clip_discriminator=0,dr_cc=0.9500,seed=5_2024-06-02_22-55-56/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s5/06.03_05.56.23/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 32.09 16.454868580453628 51.0 0.0
+LR 0.63 0.32233522922572394 1.0 0.0
+SR 0.68
+DV50 -4.310041730668316
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00014_14_clip_discriminator=0,dr_cc=0.9500,seed=4_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s4/06.03_05.55.04/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s4
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00014_14_clip_discriminator=0,dr_cc=0.9500,seed=4_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s4/06.03_05.55.04/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 27.03 18.071831672522848 51.0 0.0
+LR 0.532 0.3557752099289663 1.0 0.0
+SR 0.585
+DV50 -4.4380910620774
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00010_10_clip_discriminator=0,dr_cc=0.9500,seed=3_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s3/06.03_02.28.35/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s3
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00010_10_clip_discriminator=0,dr_cc=0.9500,seed=3_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s3/06.03_02.28.35/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 16.023000000000003 17.976364231957472 51.0 0.0
+LR 0.315 0.35295183807426195 1.0 0.0
+SR 0.33
+WARN!! Successful samples less than 100. Subsampling
+DV50 -6.269013171991377
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00006_6_clip_discriminator=0,dr_cc=0.9500,seed=2_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s2/06.03_02.27.00/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s2
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00006_6_clip_discriminator=0,dr_cc=0.9500,seed=2_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s2/06.03_02.27.00/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 13.154000000000002 18.14058113732854 51.0 0.0
+LR 0.258 0.3558595228457432 1.0 0.0
+SR 0.245
+WARN!! Successful samples less than 100. Subsampling
+DV50 -4.144305582169895
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00002_2_clip_discriminator=0,dr_cc=0.9500,seed=1_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s1/06.02_22.56.29/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s1
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00002_2_clip_discriminator=0,dr_cc=0.9500,seed=1_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr0_no0_es=n_sr0010_rc0.95_reg00_ds0.001_zt=p_g1_s1/06.02_22.56.29/models/ckpt_policy_T10000000.pt
+Error(s) in loading state_dict for PairDiscriminator:
+	Missing key(s) in state_dict: "reward_offset". 
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 10.187000000000001 14.339624506938804 51.0 0.0
+LR 0.201 0.2817782816329179 1.0 0.0
+SR 0.16
+WARN!! Successful samples less than 100. Subsampling
+DV50 -7.032947982848381
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00019_19_clip_discriminator=10,dr_cc=0.9500,seed=5_2024-06-02_22-55-56/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s5/06.03_09.31.28/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s5
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00019_19_clip_discriminator=10,dr_cc=0.9500,seed=5_2024-06-02_22-55-56/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s5/06.03_09.31.28/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00019_19_clip_discriminator=10,dr_cc=0.9500,seed=5_2024-06-02_22-55-56/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s5/06.03_09.31.28/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 21.683000000000003 19.001908088399965 51.0 0.0
+LR 0.42599999999999993 0.37272509977193646 1.0 0.0
+SR 0.455
+WARN!! Successful samples less than 100. Subsampling
+DV50 -6.431772064786564
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00015_15_clip_discriminator=10,dr_cc=0.9500,seed=4_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s4/06.03_09.29.42/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s4
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00015_15_clip_discriminator=10,dr_cc=0.9500,seed=4_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s4/06.03_09.29.42/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00015_15_clip_discriminator=10,dr_cc=0.9500,seed=4_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s4/06.03_09.29.42/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 40.38400000000001 12.200071475200463 51.0 0.0
+LR 0.794 0.23908994123551078 1.0 0.0
+SR 0.88
+DV50 -4.052614663964016
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00011_11_clip_discriminator=10,dr_cc=0.9500,seed=3_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s3/06.03_09.26.38/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s3
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00011_11_clip_discriminator=10,dr_cc=0.9500,seed=3_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s3/06.03_09.26.38/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00011_11_clip_discriminator=10,dr_cc=0.9500,seed=3_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s3/06.03_09.26.38/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 26.49 20.10230583788835 51.0 0.0
+LR 0.5219999999999999 0.39637860688992793 1.0 0.0
+SR 0.58
+DV50 -5.4736360144241045
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00007_7_clip_discriminator=10,dr_cc=0.9500,seed=2_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s2/06.03_09.25.57/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s2
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00007_7_clip_discriminator=10,dr_cc=0.9500,seed=2_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s2/06.03_09.25.57/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00007_7_clip_discriminator=10,dr_cc=0.9500,seed=2_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s2/06.03_09.25.57/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 39.511 11.506184380584209 51.0 0.0
+LR 0.78 0.22715633383201095 1.0 0.0
+SR 0.895
+DV50 -4.962868620978206
+logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00003_3_clip_discriminator=10,dr_cc=0.9500,seed=1_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s1/06.02_22.56.29/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s1
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00003_3_clip_discriminator=10,dr_cc=0.9500,seed=1_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s1/06.02_22.56.29/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/abl/run_2024-06-02_22-55-53/run_caa1d_00003_3_clip_discriminator=10,dr_cc=0.9500,seed=1_2024-06-02_22-55-53/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg00_ds0.001_zt=p_g1_s1/06.02_22.56.29/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 39.168 12.30104776025197 51.0 0.0
+LR 0.7680000000000001 0.24119701490690137 1.0 0.0
+SR 0.885
+DV50 -4.66811438708263
+logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00034_34_dl_scale=0.2000,dr_cc=0.9000,seed=5_2024-06-03_02-29-06/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s5/06.03_05.57.44/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s5
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00034_34_dl_scale=0.2000,dr_cc=0.9000,seed=5_2024-06-03_02-29-06/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s5/06.03_05.57.44/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00034_34_dl_scale=0.2000,dr_cc=0.9000,seed=5_2024-06-03_02-29-06/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s5/06.03_05.57.44/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 45.338 7.405116879563752 51.0 20.4
+LR 0.889 0.14518608748774794 1.0 0.4
+SR 0.985
+DV50 -4.986387907337144
+logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00026_26_dl_scale=0.2000,dr_cc=0.9000,seed=4_2024-06-03_02-18-14/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s4/06.03_05.57.44/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s4
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00026_26_dl_scale=0.2000,dr_cc=0.9000,seed=4_2024-06-03_02-18-14/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s4/06.03_05.57.44/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00026_26_dl_scale=0.2000,dr_cc=0.9000,seed=4_2024-06-03_02-18-14/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s4/06.03_05.57.44/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 41.31 10.03288094218206 51.0 0.0
+LR 0.81 0.19672315572906002 1.0 0.0
+SR 0.92
+DV50 -3.535672165987764
+logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00018_18_dl_scale=0.2000,dr_cc=0.9000,seed=3_2024-06-02_22-55-02/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s3/06.03_05.57.19/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s3
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00018_18_dl_scale=0.2000,dr_cc=0.9000,seed=3_2024-06-02_22-55-02/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s3/06.03_05.57.19/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00018_18_dl_scale=0.2000,dr_cc=0.9000,seed=3_2024-06-02_22-55-02/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s3/06.03_05.57.19/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 45.288000000000004 7.743943181609742 51.0 0.0
+LR 0.888 0.15184202316881845 1.0 0.0
+SR 0.985
+DV50 -4.9098502114160665
+logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00010_10_dl_scale=0.2000,dr_cc=0.9000,seed=2_2024-06-02_22-54-59/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s2/06.03_05.56.58/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s2
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00010_10_dl_scale=0.2000,dr_cc=0.9000,seed=2_2024-06-02_22-54-59/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s2/06.03_05.56.58/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00010_10_dl_scale=0.2000,dr_cc=0.9000,seed=2_2024-06-02_22-54-59/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s2/06.03_05.56.58/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 44.267999999999994 8.741108396536449 51.0 20.4
+LR 0.8680000000000001 0.17139428228502843 1.0 0.4
+SR 0.955
+DV50 -3.4396801678107694
+logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00002_2_dl_scale=0.2000,dr_cc=0.9000,seed=1_2024-06-02_22-54-59/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s1/06.02_22.55.38/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s1
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00002_2_dl_scale=0.2000,dr_cc=0.9000,seed=1_2024-06-02_22-54-59/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s1/06.02_22.55.38/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/sn/run_2024-06-02_22-54-58/run_aa466_00002_2_dl_scale=0.2000,dr_cc=0.9000,seed=1_2024-06-02_22-54-59/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.90_reg10_ds0.200_zt=p_g1_s1/06.02_22.55.38/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 46.971000000000004 7.132528233382606 51.0 10.2
+LR 0.921 0.13985349477220796 1.0 0.2
+SR 0.975
+DV50 -4.886396758830776
+logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00037_37_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=5_2024-06-03_06-15-44/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s5/06.03_09.52.46/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s5
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00037_37_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=5_2024-06-03_06-15-44/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s5/06.03_09.52.46/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00037_37_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=5_2024-06-03_06-15-44/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s5/06.03_09.52.46/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 44.268 8.188001954078906 51.0 20.4
+LR 0.868 0.16054905792311583 1.0 0.4
+SR 0.965
+DV50 -4.7823761386209505
+logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00029_29_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=4_2024-06-03_06-15-44/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s4/06.03_09.52.32/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s4
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00029_29_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=4_2024-06-03_06-15-44/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s4/06.03_09.52.32/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00029_29_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=4_2024-06-03_06-15-44/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s4/06.03_09.52.32/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 47.175 5.985714243095806 51.0 30.6
+LR 0.925 0.11736694594305501 1.0 0.6
+SR 1.0
+DV50 -5.013719699990411
+logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00021_21_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=3_2024-06-03_06-15-40/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s3/06.03_09.52.07/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s3
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00021_21_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=3_2024-06-03_06-15-40/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s3/06.03_09.52.07/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00021_21_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=3_2024-06-03_06-15-40/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s3/06.03_09.52.07/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 46.30799999999999 6.980854961965618 51.0 10.2
+LR 0.9080000000000001 0.13687950905814938 1.0 0.2
+SR 0.99
+DV50 -3.6946306792127372
+logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00013_13_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=2_2024-06-03_06-15-40/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s2/06.03_06.16.20/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s2
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00013_13_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=2_2024-06-03_06-15-40/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s2/06.03_06.16.20/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00013_13_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=2_2024-06-03_06-15-40/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s2/06.03_06.16.20/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 45.94700000000001 6.839458384989268 51.0 20.4
+LR 0.9010000000000001 0.1341603518182626 1.0 0.4
+SR 0.995
+DV50 -3.388507413069384
+logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00005_5_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=1_2024-06-03_06-15-40/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s1/06.03_06.16.19/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s1
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00005_5_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=1_2024-06-03_06-15-40/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s1/06.03_06.16.19/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/l2/run_2024-06-03_06-15-40/run_3ab09_00005_5_dl_indist=2,dl_scale=0.1000,dr_cc=0.9500,seed=1_2024-06-03_06-15-40/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.100_zt=p_g1_s1/06.03_06.16.19/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 47.020999999999994 6.269685717801173 51.0 20.4
+LR 0.9220000000000002 0.12294714311442945 1.0 0.4
+SR 0.99
+DV50 -4.675997714123534
+logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00038_38_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=5_2024-06-02_22-54-07/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s5/06.03_02.32.15/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s5
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00038_38_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=5_2024-06-02_22-54-07/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s5/06.03_02.32.15/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00038_38_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=5_2024-06-02_22-54-07/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s5/06.03_02.32.15/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 44.217000000000006 8.366331991978326 51.0 20.4
+LR 0.8669999999999999 0.16404572533290832 1.0 0.4
+SR 0.965
+DV50 -3.9492702653613985
+logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00030_30_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=4_2024-06-02_22-54-06/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s4/06.03_02.31.50/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s4
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00030_30_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=4_2024-06-02_22-54-06/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s4/06.03_02.31.50/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00030_30_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=4_2024-06-02_22-54-06/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s4/06.03_02.31.50/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 45.695 6.838565273505841 51.0 20.4
+LR 0.8959999999999999 0.13410443691392168 1.0 0.4
+SR 0.99
+DV50 -4.37478955045273
+logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00022_22_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=3_2024-06-02_22-54-05/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s3/06.03_02.31.37/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s3
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00022_22_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=3_2024-06-02_22-54-05/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s3/06.03_02.31.37/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00022_22_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=3_2024-06-02_22-54-05/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s3/06.03_02.31.37/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 45.951 7.212308853619623 51.0 20.4
+LR 0.9010000000000001 0.1414178206592083 1.0 0.4
+SR 0.985
+DV50 -4.395522643056332
+logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00014_14_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=2_2024-06-02_22-54-02/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s2/06.02_22.54.40/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s2
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00014_14_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=2_2024-06-02_22-54-02/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s2/06.02_22.54.40/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00014_14_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=2_2024-06-02_22-54-02/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s2/06.02_22.54.40/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 46.665 6.323794351494996 51.0 30.6
+LR 0.915 0.12399596767637243 1.0 0.6
+SR 1.0
+DV50 -3.70201787373907
+logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00006_6_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=1_2024-06-02_22-54-02/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s1/06.02_22.54.41/models/ckpt_policy_T10000000.pt
+0_tt_v5_type0-infogsdr_trpo-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s1
+v_data: 0
+Inferred from ckptpath name:
+il_method: infogsdr
+rl_method: trpo
+activation: tanh
+hidden_size: [100, 100]
+norm_obs: 0
+info_loss_type: None
+encode_sampling: normal
+normalize_code: 0
+tl_emb: 0
+TRAINED C_DATA: 0
+ARG C_DATA: 0
+Using (100, 100) tanh networks.
+State dim: 10, action dim: 7, action bound 1
+args.encode_dim: 2
+TRAJ is loaded from /home/vsreeramdass3/code/vild_code1/imitation_data/STRAT_h5/TT_v0.h5 with traj_num 5.0, data_size 750 steps, and average return 1.00
+No of trajs: Train 5 Val 2 Test 3
+Total data pairs: 745, K 5, state dim 10, action dim 7, a min -0.04, a_max 0.04
+Policy model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00006_6_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=1_2024-06-02_22-54-02/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s1/06.02_22.54.41/models/ckpt_policy_T10000000.pt
+Discr model is loaded from logs_data/30tt/cgrew5/rr/run_2024-06-02_22-54-02/run_8883b_00006_6_dl_indist=2,dl_scale=0.2000,dr_cc=0.9500,seed=1_2024-06-02_22-54-02/results_IL/TT/INFOGSDR_TRPO/0_TT_v5_type0-INFOGSDR_TRPO-100-100-tanh_cr10_no0_es=n_sr0011_rc0.95_reg01_ds0.200_zt=n_g1_s1/06.02_22.54.41/models/ckpt_discr_T10000000.pt
+***** Max Ep Steps: 1000 args.seed 1 test_seed 1 *****
+*** NPARALLEL = 20 n_test_episodes = 5 ***
+***** num zs = 200 *****
+***** args.encode_sampling = normal *****
+max_ballheight_last
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+State dim: 10, action dim: 7, action bound 1
+zvs shape 200
+RT 45.797999999999995 6.917224587939877 51.0 20.4
+LR 0.8980000000000001 0.13563185466548777 1.0 0.4
+SR 0.98
+DV50 -3.5183142437088115
